@@ -4,18 +4,11 @@ subtitle: C++ · recursion, ADTs, pointers and linked structures
 color: "#5b6cf0"
 order: 1
 
-# Upcoming exams. Dates are local time: 2027-01-22 or "2027-01-22 10:00".
+# Upcoming exams, in local time: 2027-01-22, "2027-01-22 10:00" or "2027-01-22 10:00-12:00".
 # An exam disappears from the site by itself once its day is over.
-exams:
-  - title: Quiz 3
-    date: "2026-12-21 14:00"
-    location: Room 312
-    covers: [Recursive backtracking, Big-O]
-  - title: Final exam
-    date: "2027-01-22 10:00"
-    location: Main hall
-    covers: [Recursion, ADTs, Pointers, Linked lists, Trees]
-    notes: Closed book. One double-sided A4 reference sheet allowed.
+exams: []   # No finals left this term. Add one like this:
+#  - title: Final exam
+#    date: "2027-01-20 10:00-12:00"
 
 # Sections, in the order they appear on the course page.
 sections:

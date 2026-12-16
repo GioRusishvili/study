@@ -1,12 +1,13 @@
 title: Algorithms and Data Structures
-subtitle: Sorting, graphs, dynamic programming
+subtitle: Sorting, trees, graphs, dynamic programming
 color: "#11a08f"
 order: 3
 
 exams:
   - title: Final exam
-    date: "2027-01-28 09:00"
-    covers: [Sorting, Graphs, Dynamic programming, Hashing]
+    date: "2027-01-14 16:00-18:30"
+    covers: [Sorting, Hashing, Search trees and AVL, Fenwick and segment trees, DSU, Greedy algorithms, Dynamic programming, Graphs and shortest paths, String algorithms]
+    notes: 2.5 hours, 40 points. You need at least 16 to pass the final. Proofs are graded.
 
 sections:
   - id: studying
@@ -28,3 +29,7 @@ sections:
     type: notes
     title: Practice problems
     groupBy: topic
+  - id: syllabus
+    type: page
+    title: Syllabus
+    description: Lecturers, grading and the week-by-week plan

@@ -1,15 +1,13 @@
 title: Databases
-subtitle: Relational model, SQL, normalization
+subtitle: SQL and T-SQL, database design, transactions, indexes
 color: "#d98a1c"
 order: 4
 
 exams:
-  - title: Lab test
-    date: 2027-01-08
-    covers: [SELECT, JOIN, GROUP BY]
   - title: Final exam
-    date: "2027-02-03 11:00"
-    covers: [SQL, Normalization, Transactions, Indexes]
+    date: "2027-01-09 10:00-13:00"
+    covers: [JOINs, Database design and normal forms, Window functions, Subqueries and CTEs, Transactions and ACID, Indexes, T-SQL, NoSQL]
+    notes: 3 hours, 40 points. You need at least 16 to pass the final.
 
 sections:
   - id: studying
@@ -29,3 +27,7 @@ sections:
     type: notes
     title: SQL practice
     description: Queries to write by hand
+  - id: syllabus
+    type: page
+    title: Syllabus
+    description: Lecturers, grading and the week-by-week plan

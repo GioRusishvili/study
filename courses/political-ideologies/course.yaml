@@ -3,10 +3,9 @@ subtitle: Liberalism, conservatism, socialism and beyond
 color: "#2a93c9"
 order: 7
 
-exams:
-  - title: Final exam
-    date: "2027-01-19 13:00"
-    covers: [Liberalism, Conservatism, Socialism, Nationalism]
+exams: []   # No finals left this term. Add one like this:
+#  - title: Final exam
+#    date: "2027-01-20 10:00-12:00"
 
 sections:
   - id: studying

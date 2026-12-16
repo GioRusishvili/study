@@ -138,6 +138,16 @@ export function getPastPapers(courseId: string, sectionId: string): PaperYear[] 
     }));
 }
 
+/** Every PDF in a section folder, by name. Shown as attachments on `page` sections. */
+export function getFiles(courseId: string, sectionId: string): { title: string; url: string }[] {
+  const prefix = `/courses/${courseId}/${sectionId}/`;
+  return Object.entries(pdfFiles)
+    .filter(([path]) => path.startsWith(prefix) && !path.slice(prefix.length).includes('/'))
+    .map(([path, url]) => ({ name: path.slice(prefix.length).replace(/\.pdf$/i, ''), url }))
+    .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }))
+    .map(({ name, url }) => ({ title: humanize(name), url }));
+}
+
 /* ---------- Upcoming exams ---------- */
 
 /** Exams sorted by date. Which ones are already over is decided in the browser. */
@@ -147,18 +157,18 @@ export const sortedExams = (course: Course) =>
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-/** "2027-02-10T10:00" -> "Wed, 10 Feb 2027 · 10:00" (no time-zone shifting). */
-export function formatExamDate(date: string, withYear = true): string {
+/** "2027-01-04T12:30" + "14:30" -> "Mon, 4 Jan 2027 · 12:30–14:30" (no time-zone shifting). */
+export function formatExamDate(date: string, withYear = true, end?: string): string {
   const [y, m, d] = date.slice(0, 10).split('-').map(Number);
   const weekday = DAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
-  const time = date.length > 10 ? ` · ${date.slice(11)}` : '';
+  const time = date.length > 10 ? ` · ${date.slice(11)}${end ? `–${end}` : ''}` : '';
   return `${weekday}, ${d} ${MONTHS[m - 1]}${withYear ? ` ${y}` : ''}${time}`;
 }
 
 /* ---------- Summary line shown on a section tile ---------- */
 
 export async function sectionSummary(course: Course, section: Section): Promise<string | undefined> {
-  const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+  const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`; // "1 note", "2 PDFs"
   switch (section.type) {
     case 'notes': {
       const n = (await getNotes(course.id, section.id)).length;
@@ -168,7 +178,10 @@ export async function sectionSummary(course: Course, section: Section): Promise<
       const n = getPastPapers(course.id, section.id).reduce((sum, y) => sum + y.papers.length, 0);
       return n ? plural(n, 'paper') : 'No papers yet';
     }
-    case 'page':
+    case 'page': {
+      const n = getFiles(course.id, section.id).length;
+      return n ? `Includes ${plural(n, 'PDF')}` : undefined;
+    }
     case 'upcoming':
       return undefined;
   }

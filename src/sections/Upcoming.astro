@@ -19,7 +19,7 @@ const exams = sortedExams(course);
         <div class="body">
           <h2>{exam.title}</h2>
           <p class="when">
-            {formatExamDate(exam.date)}
+            {formatExamDate(exam.date, true, exam.end)}
             {exam.location && <span> · {exam.location}</span>}
           </p>
           {exam.covers.length > 0 && (

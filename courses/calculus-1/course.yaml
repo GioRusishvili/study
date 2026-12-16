@@ -1,15 +1,13 @@
 title: Calculus I
-subtitle: Limits, derivatives, integrals
+subtitle: Limits, derivatives, integrals, Taylor series
 color: "#e2557a"
 order: 5
 
 exams:
-  - title: Midterm 2
-    date: "2026-12-23 10:00"
-    covers: [Derivatives, Chain rule, Related rates]
   - title: Final exam
-    date: "2027-01-25 10:00"
-    covers: [Limits, Derivatives, Integrals]
+    date: "2027-01-04 12:30-14:30"
+    covers: [Limits and continuity, Derivatives, Integrals, Differential equations, Taylor series]
+    notes: 8 problems, 5 points each (40 points). You need at least 16 to pass the final.
 
 sections:
   - id: studying
@@ -29,3 +27,7 @@ sections:
   - id: practice
     type: notes
     title: Practice problems
+  - id: syllabus
+    type: page
+    title: Syllabus
+    description: Lecturers, grading and the week-by-week plan

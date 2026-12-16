@@ -7,19 +7,27 @@ const slug = z
   .string()
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use lowercase letters, digits and dashes, e.g. "past-exams"');
 
-// A date like 2027-02-10, or a date and time like "2027-02-10 10:00".
-// Kept as text so it means local time wherever the site is built or viewed.
+// A date, optionally with a start time or a time range, in local time:
+//   2027-01-04   |   "2027-01-04 12:30"   |   "2027-01-04 12:30-14:30"
+// Kept as text so it means the same wherever the site is built or viewed.
 const examDate = z
   .union([z.string(), z.date()])
   .transform((value, ctx) => {
     const text = value instanceof Date ? value.toISOString().slice(0, 10) : value.trim();
-    const match = text.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{1,2}):(\d{2}))?$/);
+    const match = text.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{1,2}):(\d{2})(?:\s*[-–]\s*(\d{1,2}):(\d{2}))?)?$/);
     if (!match) {
-      ctx.addIssue({ code: 'custom', message: `Exam date "${text}" should look like 2027-02-10 or "2027-02-10 10:00"` });
+      ctx.addIssue({
+        code: 'custom',
+        message: `Exam date "${text}" should look like 2027-01-04, "2027-01-04 12:30" or "2027-01-04 12:30-14:30"`,
+      });
       return z.NEVER;
     }
-    const [, y, m, d, hh, mm] = match;
-    return hh ? `${y}-${m}-${d}T${hh.padStart(2, '0')}:${mm}` : `${y}-${m}-${d}`;
+    const [, y, m, d, hh, mm, endH, endM] = match;
+    const pad = (h: string) => h.padStart(2, '0');
+    return {
+      date: hh ? `${y}-${m}-${d}T${pad(hh)}:${mm}` : `${y}-${m}-${d}`,
+      end: endH ? `${pad(endH)}:${endM}` : undefined,
+    };
   });
 
 const courses = defineCollection({
@@ -36,13 +44,16 @@ const courses = defineCollection({
     hidden: z.boolean().default(false),
     exams: z
       .array(
-        z.object({
-          title: z.string(),
-          date: examDate,
-          location: z.string().optional(),
-          covers: z.array(z.string()).default([]),
-          notes: z.string().optional(),
-        }),
+        z
+          .object({
+            title: z.string(),
+            date: examDate,
+            location: z.string().optional(),
+            covers: z.array(z.string()).default([]),
+            notes: z.string().optional(),
+          })
+          // Flatten to { date: "2027-01-04T12:30", end: "14:30", ... }
+          .transform(({ date, ...exam }) => ({ ...exam, ...date })),
       )
       .default([]),
     sections: z

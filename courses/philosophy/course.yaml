@@ -1,15 +1,13 @@
 title: Philosophy
-subtitle: Knowledge, mind and ethics
+subtitle: History of philosophy, from the Presocratics to Popper
 color: "#6c9a3a"
 order: 6
 
 exams:
-  - title: Essay deadline
-    date: 2027-01-15
-    notes: 2,500 words on one of the term's three questions.
-  - title: Oral exam
-    date: "2027-01-30 15:00"
-    covers: [Descartes, Hume, Kant, Mill]
+  - title: Final exam
+    date: "2027-01-18 14:30-16:30"
+    covers: [Ancient philosophy, Medieval philosophy, Descartes to Hume, Kant and Hegel, Schopenhauer, Kierkegaard and Nietzsche, Existentialism, Heidegger, Wittgenstein and Popper]
+    notes: Written and closed book, in the exam centre. 8 open questions, 40 points. You need at least 12 to pass the final.
 
 sections:
   - id: studying
@@ -23,3 +21,7 @@ sections:
   - id: upcoming
     type: upcoming
     title: Upcoming exams
+  - id: syllabus
+    type: page
+    title: Syllabus
+    description: Lecturers, grading and the week-by-week plan

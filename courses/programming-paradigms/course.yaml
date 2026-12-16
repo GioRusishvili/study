@@ -1,12 +1,18 @@
 title: Programming Paradigms
-subtitle: Imperative C, functional Scheme, concurrency
+subtitle: C memory model, concurrency, Scheme, Python
 color: "#9a5be0"
 order: 2
 
 exams:
-  - title: Midterm
-    date: "2027-01-12 12:00"
-    covers: [Generic C, Memory layout, Scheme]
+  # One final in two sittings on the same day.
+  - title: Final exam, part 1
+    date: "2027-01-22 12:00-14:00"
+    covers: [C memory and generics, Assembly and activation records, Concurrency, Scheme, Python]
+    notes: First of two sittings (the second is 14:30–16:30). 4 hours and 40 points in total; you need at least 16 to pass the final.
+  - title: Final exam, part 2
+    date: "2027-01-22 14:30-16:30"
+    covers: [C memory and generics, Assembly and activation records, Concurrency, Scheme, Python]
+    notes: Second sitting of the same final.
 
 sections:
   - id: studying
@@ -24,3 +30,7 @@ sections:
     type: page
     title: Cheatsheet
     description: C memory functions and Scheme built-ins
+  - id: syllabus
+    type: page
+    title: Syllabus
+    description: Lecturers, grading and the week-by-week plan

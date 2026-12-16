@@ -70,7 +70,7 @@ Add an entry under `sections:` in the course's `course.yaml`, then create a fold
 | `type` | What it shows | What goes in the folder |
 | --- | --- | --- |
 | `notes` | A list of notes, grouped by week or topic. Each note opens on its own page. | `.md` / `.mdx` files |
-| `page` | One page, such as a cheatsheet or reading list | `index.md` |
+| `page` | One page, such as a cheatsheet or syllabus. Any PDFs in the folder appear as buttons above it. | `index.md`, optional `.pdf` files |
 | `past-exams` | PDFs grouped by year, with links to solutions | `.pdf` files |
 | `upcoming` | The course's `exams:` with a live countdown | nothing (it reads `course.yaml`) |
 
@@ -119,6 +119,10 @@ courses/databases/past-exams/2025-midterm-1.pdf
 
 The site groups papers by year, titles them from the name ("Midterm 1"), and puts a **Solution** button on a paper when a matching `.solution.pdf` exists. On a computer, **Preview** opens the PDF inside the page. On a phone, **Open** uses the phone's own PDF viewer.
 
+### Add a syllabus or another PDF to a page
+
+Put the PDF in a `page` section's folder, for example `courses/calculus-1/syllabus/syllabus.pdf`. The page shows a button for it, named after the file (`syllabus.pdf` becomes "Syllabus"), above the page's `index.md`.
+
 ### Add an upcoming exam
 
 Add it under `exams:` in the course's `course.yaml`:
@@ -126,11 +130,13 @@ Add it under `exams:` in the course's `course.yaml`:
 ```yaml
 exams:
   - title: Final exam
-    date: "2027-01-22 10:00"     # or just 2027-01-22 if there's no time
+    date: "2027-01-22 10:00-12:00"   # or "2027-01-22 10:00", or just 2027-01-22
     location: Main hall          # optional
     covers: [Recursion, Trees]   # optional, shown as tags
     notes: One A4 sheet allowed. # optional
 ```
+
+If an exam is split into sittings, add one entry per sitting (see `courses/programming-paradigms/course.yaml`).
 
 The nearest exam shows on the course's home card and on its Upcoming exams card, with a countdown. Once an exam's day has passed, it disappears by itself; you don't need to rebuild the site. Times are your local time.
 
