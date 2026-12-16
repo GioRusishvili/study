@@ -1,0 +1,71 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  subtitle?: string;
+  accent?: string;
+  index?: number;
+  titleTransition?: string;
+}
+const { href, title, subtitle, accent, index = 0, titleTransition } = Astro.props;
+const style = [accent && `--accent: ${accent}`, `--i: ${index}`].filter(Boolean).join('; ');
+---
+<li style={style}>
+  <a class="card" href={href}>
+    <div class="head">
+      <slot name="icon"><span class="dot"></span></slot>
+      <span class="arrow" aria-hidden="true">→</span>
+    </div>
+    <h2 class="title" transition:name={titleTransition}>{title}</h2>
+    {subtitle && <p class="subtitle">{subtitle}</p>}
+    {Astro.slots.has('default') && <div class="meta"><slot /></div>}
+  </a>
+</li>
+
+<style>
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.1rem;
+    margin-bottom: 0.55rem;
+  }
+  .arrow {
+    color: var(--muted);
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), color 0.25s;
+  }
+  .card:hover .arrow,
+  .card:focus-visible .arrow {
+    opacity: 1;
+    transform: none;
+    color: var(--accent-text);
+  }
+  .title {
+    font-size: 1.12rem;
+    font-weight: 620;
+    width: fit-content;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.93rem;
+    line-height: 1.5;
+  }
+  .meta {
+    margin-top: auto;
+    padding-top: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  @media (hover: none) {
+    .arrow {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

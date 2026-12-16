@@ -1,0 +1,31 @@
+title: Databases
+subtitle: Relational model, SQL, normalization
+color: "#d98a1c"
+order: 4
+
+exams:
+  - title: Lab test
+    date: 2027-01-08
+    covers: [SELECT, JOIN, GROUP BY]
+  - title: Final exam
+    date: "2027-02-03 11:00"
+    covers: [SQL, Normalization, Transactions, Indexes]
+
+sections:
+  - id: studying
+    type: notes
+    title: Studying
+    groupBy: week
+  - id: past-exams
+    type: past-exams
+    title: Previous exams
+  - id: upcoming
+    type: upcoming
+    title: Upcoming exams
+  - id: cheatsheet
+    type: page
+    title: SQL cheatsheet
+  - id: practice
+    type: notes
+    title: SQL practice
+    description: Queries to write by hand

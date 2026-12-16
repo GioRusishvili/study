@@ -1,0 +1,25 @@
+title: Philosophy
+subtitle: Knowledge, mind and ethics
+color: "#6c9a3a"
+order: 6
+
+exams:
+  - title: Essay deadline
+    date: 2027-01-15
+    notes: 2,500 words on one of the term's three questions.
+  - title: Oral exam
+    date: "2027-01-30 15:00"
+    covers: [Descartes, Hume, Kant, Mill]
+
+sections:
+  - id: studying
+    type: notes
+    title: Studying
+    description: Notes by philosopher and topic
+    groupBy: topic
+  - id: readings
+    type: page
+    title: Reading list
+  - id: upcoming
+    type: upcoming
+    title: Upcoming exams

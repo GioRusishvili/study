@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/courses';
+---
+<Base title="Not found">
+  <header class="page-head">
+    <h1 class="page-title">Page not found</h1>
+    <p class="page-lede">This page moved or never existed. <a href={href()}>Back to all courses</a>.</p>
+  </header>
+</Base>

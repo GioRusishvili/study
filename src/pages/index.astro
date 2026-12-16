@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import NextExam from '../components/NextExam.astro';
+import { getCourses, href, sortedExams } from '../lib/courses';
+import { site } from '../site';
+
+const courses = await getCourses();
+---
+<Base>
+  <header class="page-head">
+    <h1 class="page-title">{site.title}</h1>
+    <p class="page-lede">{site.tagline}</p>
+  </header>
+
+  <ul class="grid stagger">
+    {courses.map((course, i) => (
+      <Card
+        href={href(course.id)}
+        title={course.data.title}
+        subtitle={course.data.subtitle}
+        accent={course.data.color}
+        index={i}
+        titleTransition={`course-${course.id}`}
+      >
+        <NextExam exams={sortedExams(course)} label="Next exam" />
+      </Card>
+    ))}
+  </ul>
+</Base>

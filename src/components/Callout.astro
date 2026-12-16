@@ -1,0 +1,44 @@
+---
+// Usable in any .mdx note without importing it:
+//   <Callout type="tip" title="Base case">Always check n == 0 first.</Callout>
+interface Props {
+  type?: 'note' | 'tip' | 'warning';
+  title?: string;
+}
+const { type = 'note', title } = Astro.props;
+const defaults = { note: 'Note', tip: 'Tip', warning: 'Careful' };
+---
+<aside class={`callout ${type}`}>
+  <p class="callout-title">{title ?? defaults[type]}</p>
+  <div class="callout-body"><slot /></div>
+</aside>
+
+<style>
+  .callout {
+    --tone: var(--accent);
+    padding: 0.9rem 1.1rem;
+    border: 1px solid color-mix(in oklab, var(--tone) 35%, var(--border));
+    border-radius: var(--radius-sm);
+    background: color-mix(in oklab, var(--tone) 7%, transparent);
+  }
+  .tip {
+    --tone: #2f9e6b;
+  }
+  .warning {
+    --tone: #d9821c;
+  }
+  .callout-title {
+    margin: 0 0 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 640;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: color-mix(in oklab, var(--tone) 80%, var(--text));
+  }
+  .callout-body > :global(* + *) {
+    margin-top: 0.6em;
+  }
+  .callout-body :global(p) {
+    margin: 0;
+  }
+</style>

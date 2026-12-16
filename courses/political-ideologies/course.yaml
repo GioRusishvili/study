@@ -1,0 +1,26 @@
+title: Political Ideologies
+subtitle: Liberalism, conservatism, socialism and beyond
+color: "#2a93c9"
+order: 7
+
+exams:
+  - title: Final exam
+    date: "2027-01-19 13:00"
+    covers: [Liberalism, Conservatism, Socialism, Nationalism]
+
+sections:
+  - id: studying
+    type: notes
+    title: Studying
+    description: One note per ideology
+    groupBy: topic
+  - id: debate-prep
+    type: notes
+    title: Debate prep
+    description: Motions, arguments and rebuttals
+  - id: past-exams
+    type: past-exams
+    title: Previous exams
+  - id: upcoming
+    type: upcoming
+    title: Upcoming exams

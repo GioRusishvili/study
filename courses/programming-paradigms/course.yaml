@@ -1,0 +1,26 @@
+title: Programming Paradigms
+subtitle: Imperative C, functional Scheme, concurrency
+color: "#9a5be0"
+order: 2
+
+exams:
+  - title: Midterm
+    date: "2027-01-12 12:00"
+    covers: [Generic C, Memory layout, Scheme]
+
+sections:
+  - id: studying
+    type: notes
+    title: Studying
+    description: Notes grouped by paradigm
+    groupBy: topic
+  - id: past-exams
+    type: past-exams
+    title: Previous exams
+  - id: upcoming
+    type: upcoming
+    title: Upcoming exams
+  - id: cheatsheet
+    type: page
+    title: Cheatsheet
+    description: C memory functions and Scheme built-ins

@@ -1,0 +1,37 @@
+---
+title: Recursion
+week: 2
+topic: Recursion
+description: Base cases, recursive cases and how the call stack works.
+---
+
+A recursive function solves a problem by calling itself on a **smaller** version of the same problem.
+
+<Callout type="tip" title="Two questions">
+What is the simplest input I can answer directly (the base case)? How do I make the input smaller (the recursive case)?
+</Callout>
+
+```cpp
+int factorial(int n) {
+    if (n <= 1) {
+        return 1;                    // base case
+    }
+    return n * factorial(n - 1);     // recursive case
+}
+```
+
+The running time follows the recurrence $T(n) = T(n-1) + O(1)$, so $T(n) = O(n)$.
+
+## Recursion on strings
+
+```cpp
+bool isPalindrome(const string& s) {
+    if (s.length() < 2) return true;
+    return s[0] == s[s.length() - 1]
+        && isPalindrome(s.substr(1, s.length() - 2));
+}
+```
+
+<Callout type="warning">
+A missing or unreachable base case means infinite recursion, which ends in a stack overflow.
+</Callout>

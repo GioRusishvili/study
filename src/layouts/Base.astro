@@ -1,0 +1,100 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Breadcrumbs, { type Crumb } from '../components/Breadcrumbs.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { href } from '../lib/courses';
+import { site } from '../site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  accent?: string;
+  crumbs?: Crumb[];
+}
+const { title, description = site.tagline, accent, crumbs } = Astro.props;
+const pageTitle = title ? `${title} · ${site.title}` : site.title;
+
+const page = {
+  old: { name: 'page-out', duration: '140ms', easing: 'ease-in', fillMode: 'both' },
+  new: { name: 'page-in', duration: '280ms', easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)', fillMode: 'both' },
+};
+const pageAnimation = { forwards: page, backwards: page };
+---
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} type="image/svg+xml" />
+    <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      (() => {
+        const media = matchMedia('(prefers-color-scheme: dark)');
+        const apply = () => {
+          const stored = localStorage.getItem('theme');
+          const dark = stored ? stored === 'dark' : media.matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        };
+        apply();
+        document.addEventListener('astro:after-swap', apply);
+        media.addEventListener('change', () => !localStorage.getItem('theme') && apply());
+      })();
+    </script>
+    <ClientRouter />
+  </head>
+  <body style={accent ? `--accent: ${accent}` : undefined}>
+    <header class="top wrap" transition:name="site-header" transition:animate="none">
+      {crumbs ? (
+        <Breadcrumbs items={crumbs} />
+      ) : (
+        <a class="brand" href={href()}>{site.title}</a>
+      )}
+      <ThemeToggle />
+    </header>
+
+    <main class="wrap" transition:animate={pageAnimation}>
+      <slot />
+    </main>
+
+    <footer class="wrap">
+      <div class="foot"><a href={href()}>{site.title}</a></div>
+    </footer>
+
+    <script>
+      import '../scripts/exams';
+    </script>
+  </body>
+</html>
+
+<style>
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4rem;
+    padding-top: 0.5rem;
+  }
+  .brand {
+    font-weight: 680;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  main {
+    flex: 1;
+    padding-bottom: 4rem;
+  }
+  .foot {
+    padding-block: 2rem 2.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+  .foot a {
+    text-decoration: none;
+  }
+</style>

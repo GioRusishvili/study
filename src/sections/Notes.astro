@@ -1,0 +1,101 @@
+---
+import { getNotes, groupNotes, href, noteSlug, noteTitle, type Course, type Section } from '../lib/courses';
+
+interface Props {
+  course: Course;
+  section: Section;
+}
+const { course, section } = Astro.props;
+const notes = await getNotes(course.id, section.id);
+const groups = groupNotes(notes, section.groupBy);
+let i = 0;
+---
+{notes.length === 0 ? (
+  <p class="empty">No notes yet. Add a Markdown file to <code>courses/{course.id}/{section.id}/</code>.</p>
+) : (
+  <div class="groups">
+    {groups.map((group) => (
+      <section>
+        {group.label && <h2 class="group-label">{group.label}</h2>}
+        <ul class="list stagger">
+          {group.notes.map((note) => (
+            <li style={`--i: ${i++}`}>
+              <a class="row" href={href(course.id, section.id, noteSlug(note))}>
+                <span class="text">
+                  <span class="title" lang={note.data.lang}>{noteTitle(note)}</span>
+                  {note.data.description && <span class="desc">{note.data.description}</span>}
+                </span>
+                {section.groupBy !== 'topic' && note.data.topic && <span class="chip">{note.data.topic}</span>}
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+)}
+
+<style>
+  .groups {
+    display: grid;
+    gap: 2.2rem;
+    max-width: 760px;
+  }
+  .group-label {
+    margin-bottom: 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--border);
+  }
+  .list li {
+    border-bottom: 1px solid var(--border);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.95rem 0.25rem;
+    text-decoration: none;
+    transition: padding 0.25s var(--ease), background 0.25s;
+    border-radius: var(--radius-sm);
+  }
+  .row:hover {
+    padding-inline: 0.85rem 0.5rem;
+    background: var(--accent-soft);
+  }
+  .text {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 0.1rem;
+  }
+  .title {
+    font-weight: 560;
+  }
+  .desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .arrow {
+    color: var(--muted);
+    transition: transform 0.25s var(--ease), color 0.25s;
+  }
+  .row:hover .arrow {
+    color: var(--accent-text);
+    transform: translateX(3px);
+  }
+  @media (max-width: 600px) {
+    .chip {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import NextExam from '../../components/NextExam.astro';
+import SectionIcon from '../../components/SectionIcon.astro';
+import { getCourses, href, sectionSummary, sortedExams, type Course } from '../../lib/courses';
+
+export async function getStaticPaths() {
+  const courses = await getCourses();
+  return courses.map((course) => ({ params: { course: course.id }, props: { course } }));
+}
+
+const { course } = Astro.props as { course: Course };
+const { title, subtitle, color, sections } = course.data;
+const exams = sortedExams(course);
+const tiles = await Promise.all(
+  sections.map(async (section) => ({ section, summary: await sectionSummary(course, section) })),
+);
+---
+<Base title={title} description={subtitle} accent={color} crumbs={[{ label: title }]}>
+  <header class="page-head">
+    <h1 class="page-title head-title">
+      <span class="dot"></span>
+      <span transition:name={`course-${course.id}`}>{title}</span>
+    </h1>
+    {subtitle && <p class="page-lede">{subtitle}</p>}
+  </header>
+
+  <ul class="grid stagger">
+    {tiles.map(({ section, summary }, i) => (
+      <Card
+        href={href(course.id, section.id)}
+        title={section.title}
+        subtitle={section.description}
+        index={i}
+        titleTransition={`section-${course.id}-${section.id}`}
+      >
+        <SectionIcon slot="icon" type={section.type} />
+        {section.type === 'upcoming' ? <NextExam exams={exams} /> : summary && <span>{summary}</span>}
+      </Card>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .head-title {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+  .head-title .dot {
+    width: 0.7rem;
+    height: 0.7rem;
+  }
+</style>

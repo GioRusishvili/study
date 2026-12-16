@@ -1,0 +1,40 @@
+---
+import { formatExamDate, type Exam } from '../lib/courses';
+
+interface Props {
+  exams: Exam[]; // sorted by date
+  label?: string;
+}
+const { exams, label = 'Next' } = Astro.props;
+const data = JSON.stringify(exams.map(({ title, date }) => ({ title, date })));
+const first = exams[0];
+---
+{first && (
+  <p class="next" data-next-exam={data}>
+    <span class="label">{label}</span>
+    <span class="title" data-title>{first.title}</span>
+    <span class="when" data-when>{formatExamDate(first.date, false)}</span>
+  </p>
+)}
+
+<style>
+  .next {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.45rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+  }
+  .title {
+    color: var(--text);
+    font-weight: 560;
+  }
+</style>

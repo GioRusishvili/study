@@ -1,0 +1,18 @@
+---
+import { getNotes, type Course, type Section } from '../lib/courses';
+import Prose from '../components/Prose.astro';
+
+interface Props {
+  course: Course;
+  section: Section;
+}
+const { course, section } = Astro.props;
+const entries = await getNotes(course.id, section.id);
+// The page is index.md(x); if there is none, the first file in the folder.
+const entry = entries.find((e) => e.id.endsWith('/index')) ?? entries[0];
+---
+{entry ? (
+  <Prose entry={entry} />
+) : (
+  <p class="empty">Nothing here yet. Write <code>courses/{course.id}/{section.id}/index.md</code>.</p>
+)}

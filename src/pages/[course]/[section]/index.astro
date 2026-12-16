@@ -1,0 +1,32 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { renderers } from '../../../sections';
+import { getCourses, href, type Course, type Section } from '../../../lib/courses';
+
+export async function getStaticPaths() {
+  const courses = await getCourses();
+  return courses.flatMap((course) =>
+    course.data.sections.map((section) => ({
+      params: { course: course.id, section: section.id },
+      props: { course, section },
+    })),
+  );
+}
+
+const { course, section } = Astro.props as { course: Course; section: Section };
+const Renderer = renderers[section.type];
+---
+<Base
+  title={`${section.title} · ${course.data.title}`}
+  description={section.description}
+  accent={course.data.color}
+  crumbs={[{ label: course.data.title, href: href(course.id) }, { label: section.title }]}
+>
+  <header class="page-head">
+    <p class="eyebrow"><span class="dot"></span>{course.data.title}</p>
+    <h1 class="page-title" transition:name={`section-${course.id}-${section.id}`}>{section.title}</h1>
+    {section.description && <p class="page-lede">{section.description}</p>}
+  </header>
+
+  <Renderer course={course} section={section} />
+</Base>

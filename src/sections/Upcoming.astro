@@ -1,0 +1,135 @@
+---
+import { formatExamDate, sortedExams, type Course, type Section } from '../lib/courses';
+
+interface Props {
+  course: Course;
+  section: Section;
+}
+const { course } = Astro.props;
+const exams = sortedExams(course);
+---
+<div class="upcoming">
+  <ol class="exams stagger" data-exam-list>
+    {exams.map((exam, i) => (
+      <li class="exam" style={`--i: ${i}`} data-exam={exam.date}>
+        <div class="count" data-countdown={exam.date}>
+          <span class="big" data-big>–</span>
+          <span class="small" data-small></span>
+        </div>
+        <div class="body">
+          <h2>{exam.title}</h2>
+          <p class="when">
+            {formatExamDate(exam.date)}
+            {exam.location && <span> · {exam.location}</span>}
+          </p>
+          {exam.covers.length > 0 && (
+            <div class="covers">
+              <span class="label">Covers</span>
+              <ul>{exam.covers.map((topic) => <li class="chip">{topic}</li>)}</ul>
+            </div>
+          )}
+          {exam.notes && <p class="notes">{exam.notes}</p>}
+        </div>
+      </li>
+    ))}
+  </ol>
+  <p class="empty" data-exam-empty hidden={exams.length > 0}>
+    No upcoming exams. Add one under <code>exams:</code> in <code>courses/{course.id}/course.yaml</code>.
+  </p>
+</div>
+
+<style>
+  .upcoming {
+    max-width: 820px;
+  }
+  .exams {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .exam {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1.4rem;
+    padding: 1.3rem 1.4rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .count {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.15rem;
+    padding-right: 1.4rem;
+    border-right: 1px solid var(--border);
+  }
+  .big {
+    font-size: 2.3rem;
+    font-weight: 680;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--accent-text);
+    font-variant-numeric: tabular-nums;
+  }
+  .big.word {
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+  }
+  .small {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  h2 {
+    font-size: 1.2rem;
+  }
+  .when {
+    margin-top: 0.25rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .covers {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+  }
+  .covers ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .notes {
+    margin-top: 0.8rem;
+    font-size: 0.93rem;
+    color: var(--text-2);
+  }
+  @media (max-width: 560px) {
+    .exam {
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+    .count {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 0.5rem;
+      padding: 0 0 0.9rem;
+      border-right: 0;
+      border-bottom: 1px solid var(--border);
+    }
+  }
+</style>

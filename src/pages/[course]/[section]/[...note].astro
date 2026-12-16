@@ -1,0 +1,104 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Prose from '../../../components/Prose.astro';
+import { getCourses, getNotes, href, noteSlug, noteTitle, type Course, type Note, type Section } from '../../../lib/courses';
+
+export async function getStaticPaths() {
+  const courses = await getCourses();
+  const sections = courses.flatMap((course) =>
+    course.data.sections.filter((s) => s.type === 'notes').map((section) => ({ course, section })),
+  );
+  const perSection = await Promise.all(
+    sections.map(async ({ course, section }) => {
+      const notes = await getNotes(course.id, section.id);
+      return notes.map((note, i) => ({
+        params: { course: course.id, section: section.id, note: noteSlug(note) },
+        props: { course, section, note, prev: notes[i - 1], next: notes[i + 1] },
+      }));
+    }),
+  );
+  return perSection.flat();
+}
+
+interface Props {
+  course: Course;
+  section: Section;
+  note: Note;
+  prev?: Note;
+  next?: Note;
+}
+const { course, section, note, prev, next } = Astro.props;
+const title = noteTitle(note);
+const meta = [note.data.week !== undefined && `Week ${note.data.week}`, note.data.topic].filter(Boolean);
+const link = (n: Note) => href(course.id, section.id, noteSlug(n));
+---
+<Base
+  title={`${title} · ${course.data.title}`}
+  description={note.data.description}
+  accent={course.data.color}
+  crumbs={[
+    { label: course.data.title, href: href(course.id) },
+    { label: section.title, href: href(course.id, section.id) },
+    { label: title },
+  ]}
+>
+  <article lang={note.data.lang}>
+    <header class="page-head">
+      <p class="eyebrow"><span class="dot"></span>{[section.title, ...meta].join(' · ')}</p>
+      <h1 class="page-title">{title}</h1>
+      {note.data.description && <p class="page-lede">{note.data.description}</p>}
+    </header>
+
+    <Prose entry={note} />
+
+    {(prev || next) && (
+      <nav class="pager" aria-label="More notes">
+        {prev ? (
+          <a class="card" href={link(prev)}>
+            <span class="dir">← Previous</span>
+            <span class="name">{noteTitle(prev)}</span>
+          </a>
+        ) : <span />}
+        {next && (
+          <a class="card next" href={link(next)}>
+            <span class="dir">Next →</span>
+            <span class="name">{noteTitle(next)}</span>
+          </a>
+        )}
+      </nav>
+    )}
+  </article>
+</Base>
+
+<style>
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    max-width: var(--measure);
+    margin-top: 4rem;
+  }
+  .pager .card {
+    padding: 0.9rem 1.1rem;
+    gap: 0.15rem;
+  }
+  .next {
+    text-align: right;
+    grid-column: 2;
+  }
+  .dir {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .name {
+    font-weight: 580;
+  }
+  @media (max-width: 560px) {
+    .pager {
+      grid-template-columns: 1fr;
+    }
+    .next {
+      grid-column: 1;
+    }
+  }
+</style>

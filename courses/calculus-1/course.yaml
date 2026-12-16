@@ -1,0 +1,31 @@
+title: Calculus I
+subtitle: Limits, derivatives, integrals
+color: "#e2557a"
+order: 5
+
+exams:
+  - title: Midterm 2
+    date: "2026-12-23 10:00"
+    covers: [Derivatives, Chain rule, Related rates]
+  - title: Final exam
+    date: "2027-01-25 10:00"
+    covers: [Limits, Derivatives, Integrals]
+
+sections:
+  - id: studying
+    type: notes
+    title: Studying
+    groupBy: week
+  - id: past-exams
+    type: past-exams
+    title: Previous exams
+  - id: upcoming
+    type: upcoming
+    title: Upcoming exams
+  - id: formulas
+    type: page
+    title: Formula sheet
+    description: Derivatives and integrals to know by heart
+  - id: practice
+    type: notes
+    title: Practice problems

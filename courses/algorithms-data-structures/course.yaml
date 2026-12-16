@@ -1,0 +1,30 @@
+title: Algorithms and Data Structures
+subtitle: Sorting, graphs, dynamic programming
+color: "#11a08f"
+order: 3
+
+exams:
+  - title: Final exam
+    date: "2027-01-28 09:00"
+    covers: [Sorting, Graphs, Dynamic programming, Hashing]
+
+sections:
+  - id: studying
+    type: notes
+    title: Studying
+    description: Lecture notes by week
+    groupBy: week
+  - id: past-exams
+    type: past-exams
+    title: Previous exams
+  - id: upcoming
+    type: upcoming
+    title: Upcoming exams
+  - id: cheatsheet
+    type: page
+    title: Cheatsheet
+    description: Complexities at a glance
+  - id: practice
+    type: notes
+    title: Practice problems
+    groupBy: topic

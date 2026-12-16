@@ -1,0 +1,43 @@
+# Programming Abstractions: everything about this course lives in this folder.
+title: Programming Abstractions
+subtitle: C++ · recursion, ADTs, pointers and linked structures
+color: "#5b6cf0"
+order: 1
+
+# Upcoming exams. Dates are local time: 2027-01-22 or "2027-01-22 10:00".
+# An exam disappears from the site by itself once its day is over.
+exams:
+  - title: Quiz 3
+    date: "2026-12-21 14:00"
+    location: Room 312
+    covers: [Recursive backtracking, Big-O]
+  - title: Final exam
+    date: "2027-01-22 10:00"
+    location: Main hall
+    covers: [Recursion, ADTs, Pointers, Linked lists, Trees]
+    notes: Closed book. One double-sided A4 reference sheet allowed.
+
+# Sections, in the order they appear on the course page.
+sections:
+  - id: studying
+    type: notes
+    title: Studying
+    description: Lecture notes, week by week
+    groupBy: week
+  - id: past-exams
+    type: past-exams
+    title: Previous exams
+    description: Past papers, with solutions where I have them
+  - id: upcoming
+    type: upcoming
+    title: Upcoming exams
+    description: Dates, topics and how long is left
+  - id: cheatsheet
+    type: page
+    title: Cheatsheet
+    description: C++ syntax and complexities on one page
+  - id: practice
+    type: notes
+    title: Practice problems
+    description: Recursion and data-structure exercises
+    groupBy: topic

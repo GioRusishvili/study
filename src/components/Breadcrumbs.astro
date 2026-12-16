@@ -1,0 +1,93 @@
+---
+import { href } from '../lib/courses';
+
+export interface Crumb {
+  label: string;
+  href?: string;
+}
+interface Props {
+  items: Crumb[];
+}
+const items: Crumb[] = [{ label: 'Home', href: href() }, ...Astro.props.items];
+const parent = items.at(-2);
+---
+<nav class="crumbs" aria-label="Breadcrumb">
+  {parent?.href && (
+    <a class="back" href={parent.href}>
+      <span aria-hidden="true">←</span> {parent.label}
+    </a>
+  )}
+  <ol>
+    {items.map((item, i) => (
+      <li>
+        {item.href && i < items.length - 1 ? (
+          <a href={item.href}>{item.label}</a>
+        ) : (
+          <span aria-current="page">{item.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .crumbs {
+    min-width: 0;
+    font-size: 0.9rem;
+  }
+  ol {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  li + li::before {
+    content: '/';
+    margin-inline: 0.55rem;
+    color: var(--border-strong);
+  }
+  li:last-child {
+    overflow: hidden;
+  }
+  li:last-child span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  a:hover {
+    color: var(--text);
+  }
+  [aria-current] {
+    color: var(--text);
+    font-weight: 540;
+  }
+  .back {
+    display: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* On small screens: a single clear "← Parent" link. */
+  @media (max-width: 600px) {
+    ol {
+      display: none;
+    }
+    .back {
+      display: block;
+      color: var(--text-2);
+      font-weight: 540;
+    }
+  }
+</style>

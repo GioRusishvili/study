@@ -1,0 +1,15 @@
+---
+import { render } from 'astro:content';
+import type { Note } from '../lib/courses';
+import Callout from './Callout.astro';
+import 'katex/dist/katex.min.css';
+import '../styles/prose.css';
+
+interface Props {
+  entry: Note;
+}
+const { Content } = await render(Astro.props.entry);
+---
+<div class="prose">
+  <Content components={{ Callout }} />
+</div>
