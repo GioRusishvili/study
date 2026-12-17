@@ -2,10 +2,12 @@
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import NextExam from '../components/NextExam.astro';
-import { getCourses, href, sortedExams } from '../lib/courses';
+import CompletedCourses from '../components/CompletedCourses.astro';
+import { getCompleted, getCurrentCourses, href, sortedExams } from '../lib/courses';
 import { site } from '../site';
 
-const courses = await getCourses();
+const courses = await getCurrentCourses();
+const completed = await getCompleted();
 ---
 <Base>
   <header class="page-head">
@@ -13,6 +15,7 @@ const courses = await getCourses();
     <p class="page-lede">{site.tagline}</p>
   </header>
 
+  <h2 class="label current">Current courses</h2>
   <ul class="grid stagger">
     {courses.map((course, i) => (
       <Card
@@ -27,4 +30,12 @@ const courses = await getCourses();
       </Card>
     ))}
   </ul>
+
+  <CompletedCourses semesters={completed} />
 </Base>
+
+<style>
+  .current {
+    margin-bottom: 1rem;
+  }
+</style>

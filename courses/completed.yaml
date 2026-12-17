@@ -1,0 +1,42 @@
+# Courses I've finished, one entry per semester (oldest first).
+# Totals are added up by the site.
+#
+# To link a finished course to its own page, add `course: <folder name>`.
+# That course then moves from the current courses to this list.
+
+- id: semester-1
+  title: Semester 1
+  term: Fall 2025
+  courses:
+    - title: Mathematical Way of Thinking   # აზროვნების მათემატიკური წესი
+      ects: 5
+    - title: English                        # ინგლისური ენა
+      ects: 5
+    - title: Anthropology                   # ანთროპოლოგია
+      ects: 4
+    - title: Academic Writing               # აკადემიური წერა
+      ects: 1
+    - title: Programming Methodology        # პროგრამირების მეთოდოლოგია
+      ects: 6
+    - title: Discrete Mathematics           # დისკრეტული მათემატიკა
+      ects: 6
+
+- id: semester-2
+  title: Semester 2
+  term: Spring 2026
+  courses:
+    - title: World History and Georgia      # მსოფლიო ისტორია და საქართველო
+      ects: 3
+    - title: Georgian Language and Georgians  # ქართული ენა და ქართველები
+      ects: 5
+    - title: Principles of Economics        # ეკონომიკის საფუძვლები
+      ects: 4
+    - title: Literature and Art             # ლიტერატურა და ხელოვნება
+      ects: 4
+    - title: Field Practice                 # საველე პრაქტიკა
+      ects: 2
+    - title: Linear Algebra                 # წრფივი ალგებრა
+      ects: 6
+    - title: Programming Abstractions       # პროგრამირების აბსტრაქცია
+      ects: 8
+      course: programming-abstractions

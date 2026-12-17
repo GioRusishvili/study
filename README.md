@@ -140,6 +140,22 @@ If an exam is split into sittings, add one entry per sitting (see `courses/progr
 
 The nearest exam shows on the course's home card and on its Upcoming exams card, with a countdown. Once an exam's day has passed, it disappears by itself; you don't need to rebuild the site. Times are your local time.
 
+### Mark a course as completed
+
+Finished courses are listed in `courses/completed.yaml`, one entry per semester, and appear under **Completed courses** on the home page with ECTS totals:
+
+```yaml
+- id: semester-3
+  title: Semester 3
+  term: Fall 2026
+  courses:
+    - title: Calculus I
+      ects: 6
+      course: calculus-1     # optional: links to courses/calculus-1/
+```
+
+A course listed with `course:` keeps its page and notes, but moves from **Current courses** to the completed list. Its page also gets a "Completed" label. Courses without `course:` are just listed by name. Semesters are shown in order of their `id`.
+
 ---
 
 ## Deploy to GitHub Pages

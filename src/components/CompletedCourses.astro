@@ -1,0 +1,157 @@
+---
+import { href, type CompletedSemester } from '../lib/courses';
+
+interface Props {
+  semesters: CompletedSemester[];
+}
+const { semesters } = Astro.props;
+const total = semesters.reduce((sum, s) => sum + s.ects, 0);
+const count = semesters.reduce((sum, s) => sum + s.courses.length, 0);
+---
+{semesters.length > 0 && (
+  <section class="completed" aria-labelledby="completed-heading">
+    <div class="head">
+      <h2 id="completed-heading" class="label">Completed courses</h2>
+      <p class="sum">{count} courses · {total} ECTS</p>
+    </div>
+
+    <div class="semesters stagger">
+      {semesters.map((semester, i) => (
+        <section class="semester" style={`--i: ${i}`}>
+          <header>
+            <h3>{semester.title}</h3>
+            {semester.term && <span class="term">{semester.term}</span>}
+          </header>
+          <ul>
+            {semester.courses.map(({ title, ects, course }) => (
+              <li style={course ? `--accent: ${course.data.color}` : undefined}>
+                {course ? (
+                  <a class="row link" href={href(course.id)}>
+                    <span class="name">
+                      <span class="dot"></span>
+                      {title}
+                      <span class="arrow" aria-hidden="true">→</span>
+                    </span>
+                    <span class="ects">{ects}</span>
+                  </a>
+                ) : (
+                  <div class="row">
+                    <span class="name">{title}</span>
+                    <span class="ects">{ects}</span>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+          <footer>
+            <span>Total</span>
+            <span class="ects">{semester.ects} ECTS</span>
+          </footer>
+        </section>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .completed {
+    margin-top: clamp(3rem, 8vw, 4.5rem);
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.3rem 1rem;
+    margin-bottom: 1rem;
+  }
+  .sum {
+    font-size: 0.88rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .semesters {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+    gap: clamp(0.75rem, 2vw, 1.1rem);
+  }
+  .semester {
+    align-self: start;
+    padding: 1.15rem 1.3rem 0.9rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 1rem;
+    font-weight: 620;
+  }
+  .term {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li + li {
+    border-top: 1px solid var(--border);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    font-size: 0.95rem;
+    color: var(--text-2);
+  }
+  .name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+  }
+  .link {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 560;
+  }
+  .link .dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .arrow {
+    color: var(--muted);
+    transition: transform 0.25s var(--ease), color 0.25s;
+  }
+  .link:hover .arrow {
+    color: var(--accent-text);
+    transform: translateX(3px);
+  }
+  .ects {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+  footer {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--border-strong);
+    font-size: 0.85rem;
+    font-weight: 560;
+    color: var(--text);
+  }
+</style>

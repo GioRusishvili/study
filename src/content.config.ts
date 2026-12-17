@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { SECTION_TYPES } from './lib/section-types';
 
@@ -87,4 +87,20 @@ const notes = defineCollection({
   }),
 });
 
-export const collections = { courses, notes };
+// Finished courses, grouped by semester, from courses/completed.yaml.
+const completed = defineCollection({
+  loader: file('./courses/completed.yaml'),
+  schema: z.object({
+    title: z.string(),
+    term: z.string().optional(),
+    courses: z.array(
+      z.object({
+        title: z.string(),
+        ects: z.number().min(0),
+        course: slug.optional(), // folder in courses/ with its own page
+      }),
+    ),
+  }),
+});
+
+export const collections = { courses, notes, completed };

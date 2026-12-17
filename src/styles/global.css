@@ -161,6 +161,15 @@ p {
   box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
+/* Small uppercase heading above a group of cards. */
+.label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 /* ---------- Card grid ---------- */
 
 .grid {

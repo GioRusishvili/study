@@ -21,10 +21,6 @@ sections:
     type: past-exams
     title: Previous exams
     description: Past papers, with solutions where I have them
-  - id: upcoming
-    type: upcoming
-    title: Upcoming exams
-    description: Dates, topics and how long is left
   - id: cheatsheet
     type: page
     title: Cheatsheet

@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Card from '../../components/Card.astro';
 import NextExam from '../../components/NextExam.astro';
 import SectionIcon from '../../components/SectionIcon.astro';
-import { getCourses, href, sectionSummary, sortedExams, type Course } from '../../lib/courses';
+import { completedIn, getCourses, href, sectionSummary, sortedExams, type Course } from '../../lib/courses';
 
 export async function getStaticPaths() {
   const courses = await getCourses();
@@ -13,6 +13,7 @@ export async function getStaticPaths() {
 const { course } = Astro.props as { course: Course };
 const { title, subtitle, color, sections } = course.data;
 const exams = sortedExams(course);
+const completed = await completedIn(course.id);
 const tiles = await Promise.all(
   sections.map(async (section) => ({ section, summary: await sectionSummary(course, section) })),
 );
@@ -24,6 +25,12 @@ const tiles = await Promise.all(
       <span transition:name={`course-${course.id}`}>{title}</span>
     </h1>
     {subtitle && <p class="page-lede">{subtitle}</p>}
+    {completed && (
+      <p class="done">
+        <span class="chip">Completed</span>
+        {[completed.title, completed.term].filter(Boolean).join(' · ')}
+      </p>
+    )}
   </header>
 
   <ul class="grid stagger">
@@ -47,6 +54,15 @@ const tiles = await Promise.all(
     display: flex;
     align-items: center;
     gap: 0.85rem;
+  }
+  .done {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    font-size: 0.88rem;
+    color: var(--muted);
   }
   .head-title .dot {
     width: 0.7rem;

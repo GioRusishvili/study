@@ -17,9 +17,47 @@ export function href(...parts: (string | undefined)[]): string {
 
 /* ---------- Courses and sections ---------- */
 
+/** Every course that has a page, current and completed. */
 export async function getCourses(): Promise<Course[]> {
   const all = await getCollection('courses', (c) => !c.data.hidden);
   return all.sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
+}
+
+/** Courses on the home page grid: everything not listed in courses/completed.yaml. */
+export async function getCurrentCourses(): Promise<Course[]> {
+  const done = new Set((await getCompleted()).flatMap((s) => s.courses.map((c) => c.course?.id)));
+  return (await getCourses()).filter((c) => !done.has(c.id));
+}
+
+/* ---------- Completed courses ---------- */
+
+export interface CompletedSemester {
+  id: string;
+  title: string;
+  term?: string;
+  ects: number;
+  courses: { title: string; ects: number; course?: Course }[];
+}
+
+export async function getCompleted(): Promise<CompletedSemester[]> {
+  const semesters = await getCollection('completed');
+  const pages = new Map((await getCollection('courses')).map((c) => [c.id, c]));
+  return semesters
+    .sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }))
+    .map(({ id, data }) => {
+      const courses = data.courses.map(({ title, ects, course }) => {
+        if (course && !pages.has(course)) {
+          throw new Error(`courses/completed.yaml: "${title}" links to course "${course}", but courses/${course}/course.yaml does not exist.`);
+        }
+        return { title, ects, course: course ? pages.get(course) : undefined };
+      });
+      return { id, title: data.title, term: data.term, ects: courses.reduce((sum, c) => sum + c.ects, 0), courses };
+    });
+}
+
+/** The semester a course was completed in, if it is listed in courses/completed.yaml. */
+export async function completedIn(courseId: string): Promise<CompletedSemester | undefined> {
+  return (await getCompleted()).find((s) => s.courses.some((c) => c.course?.id === courseId));
 }
 
 /* ---------- Notes ---------- */
