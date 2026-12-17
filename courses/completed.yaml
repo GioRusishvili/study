@@ -10,8 +10,8 @@
   courses:
     - title: Mathematical Way of Thinking   # აზროვნების მათემატიკური წესი
       ects: 5
-    - title: English                        # ინგლისური ენა
-      ects: 5
+    - title: Natural Sciences               # ბუნებისმეტყველება
+      ects: 4
     - title: Anthropology                   # ანთროპოლოგია
       ects: 4
     - title: Academic Writing               # აკადემიური წერა
@@ -32,6 +32,8 @@
     - title: Principles of Economics        # ეკონომიკის საფუძვლები
       ects: 4
     - title: Literature and Art             # ლიტერატურა და ხელოვნება
+      ects: 4
+    - title: Logic                          # ლოგიკა
       ects: 4
     - title: Field Practice                 # საველე პრაქტიკა
       ects: 2
